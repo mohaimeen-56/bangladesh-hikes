@@ -7,6 +7,8 @@ services:
     name: bangladesh-hikes-api
     runtime: python
     plan: free
+    # Closest Render region to Bangladesh; create the Supabase project in Singapore too.
+    region: singapore
     rootDir: backend
     buildCommand: pip install -r requirements.txt
     startCommand: uvicorn app.main:app --host 0.0.0.0 --port $PORT --proxy-headers --forwarded-allow-ips "*"
