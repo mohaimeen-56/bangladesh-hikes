@@ -28,7 +28,9 @@ class Settings(BaseSettings):
     seed_demo_content: bool = True
     admin_emails: str = ""
 
-    # Email (Gmail SMTP with an App Password works out of the box)
+    # Email. Brevo (HTTPS API) is used when its key is set, else Gmail SMTP, else emails are only logged.
+    # Use Brevo on hosts that block SMTP ports, such as Render's free plan.
+    brevo_api_key: str = ""
     smtp_host: str = "smtp.gmail.com"
     smtp_port: int = 587
     smtp_user: str = ""
@@ -77,6 +79,19 @@ class Settings(BaseSettings):
     @property
     def smtp_enabled(self) -> bool:
         return bool(self.smtp_user and self.smtp_password)
+
+    @property
+    def email_provider(self) -> str:
+        """Which sender delivers email: "brevo", "smtp" or "log" (print only)."""
+        if self.brevo_api_key:
+            return "brevo"
+        if self.smtp_enabled:
+            return "smtp"
+        return "log"
+
+    @property
+    def sender_address(self) -> str:
+        return self.mail_from or self.smtp_user
 
 
 @lru_cache

@@ -1,8 +1,11 @@
-"""Transactional email: templates, an outbox table, and SMTP delivery.
+"""Transactional email: templates, an outbox table, and delivery.
 
 Every email is stored in `email_outbox` first and then delivered in a
-background task, so a slow or failing SMTP server never breaks a request.
-Without SMTP credentials (local dev, tests) emails are logged instead of sent.
+background task, so a slow or failing mail service never breaks a request.
+
+Delivery uses Brevo's HTTPS API when BREVO_API_KEY is set (works on hosts that
+block SMTP ports), otherwise Gmail SMTP, otherwise the email is only logged
+(local dev, tests).
 """
 from __future__ import annotations
 
@@ -14,6 +17,7 @@ from email.message import EmailMessage
 from email.utils import formataddr
 from html import escape
 
+import httpx
 from sqlalchemy import select
 from sqlalchemy.orm import Session
 
@@ -24,9 +28,17 @@ from .models import EmailOutbox
 log = logging.getLogger("bdhikes.email")
 
 MAX_ATTEMPTS = 5
+BREVO_URL = "https://api.brevo.com/v3/smtp/email"
+BREVO_TIMEOUT_SECONDS = 20
+ERROR_TEXT_LIMIT = 500
 
-# Tests swap this for their own session factory.
+# Tests swap these for their own session factory and a fake HTTP transport.
 session_factory: Callable[[], Session] = lambda: db_module.SessionLocal()  # noqa: E731
+http_transport: httpx.BaseTransport | None = None
+
+
+class DeliveryError(Exception):
+    """The mail service refused or couldn't take the message."""
 
 NAVY, CREAM, NEON, WINE, SKY = "#0A1B33", "#F3EAD8", "#39FF14", "#7A1E3A", "#8EC9F0"
 
@@ -130,14 +142,42 @@ def _send_smtp(row: EmailOutbox) -> None:
     settings = get_settings()
     msg = EmailMessage()
     msg["Subject"] = row.subject
-    msg["From"] = formataddr((settings.mail_from_name, settings.mail_from or settings.smtp_user))
+    msg["From"] = formataddr((settings.mail_from_name, settings.sender_address))
     msg["To"] = row.to
     msg.set_content(row.text)
     msg.add_alternative(row.html, subtype="html")
-    with smtplib.SMTP(settings.smtp_host, settings.smtp_port, timeout=20) as smtp:
-        smtp.starttls()
-        smtp.login(settings.smtp_user, settings.smtp_password)
-        smtp.send_message(msg)
+    try:
+        with smtplib.SMTP(settings.smtp_host, settings.smtp_port, timeout=20) as smtp:
+            smtp.starttls()
+            smtp.login(settings.smtp_user, settings.smtp_password)
+            smtp.send_message(msg)
+    except (smtplib.SMTPException, OSError) as exc:
+        raise DeliveryError(str(exc)) from exc
+
+
+def _send_brevo(row: EmailOutbox) -> None:
+    """Send through Brevo's transactional API (HTTPS, port 443)."""
+    settings = get_settings()
+    if not settings.sender_address:
+        raise DeliveryError("Set MAIL_FROM to a sender address verified in Brevo.")
+    payload = {
+        "sender": {"name": settings.mail_from_name, "email": settings.sender_address},
+        "to": [{"email": row.to}],
+        "subject": row.subject,
+        "htmlContent": row.html,
+        "textContent": row.text,
+    }
+    headers = {"api-key": settings.brevo_api_key, "accept": "application/json"}
+    try:
+        with httpx.Client(timeout=BREVO_TIMEOUT_SECONDS, transport=http_transport) as client:
+            resp = client.post(BREVO_URL, json=payload, headers=headers)
+    except httpx.HTTPError as exc:
+        raise DeliveryError(f"Brevo unreachable: {exc}") from exc
+    if resp.status_code >= 400:
+        raise DeliveryError(f"Brevo {resp.status_code}: {resp.text}")
+
+
+SENDERS: dict[str, Callable[[EmailOutbox], None]] = {"brevo": _send_brevo, "smtp": _send_smtp}
 
 
 def deliver(outbox_id: int) -> None:
@@ -147,19 +187,21 @@ def deliver(outbox_id: int) -> None:
         if row is None or row.status in ("sent", "logged"):
             return
         row.attempts += 1
-        if not get_settings().smtp_enabled:
-            log.info("email (not sent, SMTP not configured) to=%s subject=%s\n%s", row.to, row.subject, row.text)
+        provider = get_settings().email_provider
+        if provider == "log":
+            log.info("email (not sent, no mail service configured) to=%s subject=%s\n%s", row.to, row.subject, row.text)
             row.status = "logged"
             row.sent_at = datetime.now(timezone.utc)
         else:
             try:
-                _send_smtp(row)
+                SENDERS[provider](row)
                 row.status = "sent"
                 row.sent_at = datetime.now(timezone.utc)
-            except (smtplib.SMTPException, OSError) as exc:
+                row.last_error = ""
+            except DeliveryError as exc:
                 row.status = "failed"
-                row.last_error = str(exc)[:500]
-                log.warning("email delivery failed id=%s attempt=%s: %s", row.id, row.attempts, exc)
+                row.last_error = str(exc)[:ERROR_TEXT_LIMIT]
+                log.warning("email delivery via %s failed id=%s attempt=%s: %s", provider, row.id, row.attempts, exc)
         db.commit()
     finally:
         db.close()

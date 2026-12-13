@@ -65,7 +65,18 @@ Or put your address in `ADMIN_EMAILS` in `backend/.env`: it becomes admin once t
 2. Create an App Password at https://myaccount.google.com/apppasswords.
 3. In `backend/.env` set `SMTP_USER` (the Gmail address), `SMTP_PASSWORD` (the app password), `MAIL_FROM` and `TEAM_INBOX` (where new bookings and contact messages are copied).
 
-A free Gmail account can send roughly 500 emails a day. For more, switch `SMTP_HOST` to a transactional provider; nothing else changes.
+A free Gmail account can send roughly 500 emails a day.
+
+### Email with Brevo (use this on Render's free plan)
+
+Render's free plan blocks SMTP ports, so Gmail SMTP can't send from there. Brevo sends over HTTPS instead and its free plan allows 300 emails a day.
+
+1. Create a free account at brevo.com.
+2. Under **Senders, Domains & Dedicated IPs**, add and verify the address that should appear as the sender (your Gmail address works).
+3. Under **SMTP & API**, open **API keys** and create a key.
+4. Set `BREVO_API_KEY` and `MAIL_FROM` (the verified address). Locally they go in `backend/.env`; on Render they go under **Environment**.
+
+When `BREVO_API_KEY` is set, it's used instead of SMTP. Failed sends stay in `email_outbox` with the error and are retried when the backend restarts.
 
 ## Social sign-in
 
@@ -132,7 +143,7 @@ The browser only ever talks to the Vercel address: `frontend/vercel.json` forwar
 Free-tier limits:
 - The Render service sleeps after about 15 minutes without visitors, so the first request afterwards can take close to a minute.
 - Supabase pauses a free project after a week without activity.
-- Render's free instances block outbound SMTP ports, so Gmail emails stay queued (status `failed` in `email_outbox`). Fix this with a paid Render instance or an HTTP email API.
+- Render's free instances block outbound SMTP ports. Set `BREVO_API_KEY` and `MAIL_FROM` in Render (see "Email with Brevo") so emails actually send.
 
 ## Project layout
 

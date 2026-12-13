@@ -23,3 +23,6 @@ frontend/dist/
 .idea/
 .DS_Store
 Thumbs.db
+
+# tool caches
+**/.impeccable/hook.cache.json

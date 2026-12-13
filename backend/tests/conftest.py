@@ -5,7 +5,7 @@ import os
 import re
 
 # Never send real email or use real provider keys from a local .env during tests.
-for key in ("SMTP_USER", "SMTP_PASSWORD", "TEAM_INBOX", "GOOGLE_CLIENT_ID", "GOOGLE_CLIENT_SECRET",
+for key in ("SMTP_USER", "SMTP_PASSWORD", "BREVO_API_KEY", "MAIL_FROM", "TEAM_INBOX", "GOOGLE_CLIENT_ID", "GOOGLE_CLIENT_SECRET",
             "FACEBOOK_CLIENT_ID", "FACEBOOK_CLIENT_SECRET", "INSTAGRAM_CLIENT_ID", "INSTAGRAM_CLIENT_SECRET",
             "TIKTOK_CLIENT_KEY", "TIKTOK_CLIENT_SECRET", "ADMIN_EMAILS"):
     os.environ[key] = ""
