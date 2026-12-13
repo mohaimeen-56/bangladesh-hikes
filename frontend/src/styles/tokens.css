@@ -1,0 +1,68 @@
+@font-face {
+  font-family: "Shizenko";
+  src: url("/fonts/shizenko.woff") format("woff"), url("/fonts/shizenko.ttf") format("truetype");
+  font-display: swap;
+}
+
+:root {
+  /* Palette: night over the Bay, rice-paper cream, trail-marker neon, monsoon sky, Sundarbans dusk */
+  --navy-950: #06122a;
+  --navy-900: #0a1b33;
+  --navy-800: #11284a;
+  --navy-700: #1b3a63;
+  --navy-600: #2a4f80;
+  --cream-50: #fbf6ec;
+  --cream-100: #f3ead8;
+  --cream-200: #eadcc2;
+  --cream-300: #d9c7a5;
+  --neon: #39ff14;
+  --neon-600: #2bd10c;
+  --sky: #8ec9f0;
+  --sky-600: #2f7db5;
+  --wine: #7a1e3a;
+  --wine-800: #5a1229;
+  --wine-300: #c0627b;
+
+  --ink: var(--navy-900);
+  --ink-muted: #4e5a70;
+  --paper-line: rgba(10, 27, 51, 0.14);
+  --on-navy: var(--cream-100);
+  --on-navy-muted: rgba(243, 234, 216, 0.7);
+  --navy-line: rgba(243, 234, 216, 0.14);
+
+  --font-brush: "Shizenko", "Archivo Variable", Impact, sans-serif;
+  --font-sans: "Archivo Variable", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+
+  /* Modular scale, ratio 1.25 on a 17px base */
+  --step--2: 0.72rem;
+  --step--1: 0.85rem;
+  --step-0: 1.0625rem;
+  --step-1: 1.33rem;
+  --step-2: 1.66rem;
+  --step-3: clamp(1.75rem, 1.4rem + 1.4vw, 2.07rem);
+  --step-4: clamp(2rem, 1.5rem + 2.4vw, 2.6rem);
+  --step-5: clamp(2.4rem, 1.6rem + 4vw, 4.2rem);
+  --step-brush: clamp(3.6rem, 1rem + 11vw, 10.5rem);
+
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-5: 1.5rem;
+  --space-6: 2rem;
+  --space-7: 3rem;
+  --space-8: 4.5rem;
+  --space-9: 7rem;
+
+  --gutter: clamp(1.1rem, 4vw, 3rem);
+  --measure: 62ch;
+  --page: 1320px;
+  --nav-h: 72px;
+
+  --radius-ticket: 16px;
+  --radius-photo: 6px;
+  --radius-field: 10px;
+
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --shadow-lift: 0 18px 40px -24px rgba(6, 18, 42, 0.55);
+}

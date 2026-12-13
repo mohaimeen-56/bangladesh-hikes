@@ -1,0 +1,26 @@
+{
+  "detector": {
+    "ignoreRules": [],
+    "ignoreFiles": [],
+    "ignoreValues": [
+      {
+        "rule": "broken-image",
+        "value": "*",
+        "files": [
+          "src/pages/Book.tsx"
+        ],
+        "createdAt": "2026-12-13T20:57:46.156Z",
+        "reason": "Claude verified in browser: <Img id=...> component resolves the id to a real manifest .webp src (booking summary and trail hero rendered)"
+      },
+      {
+        "rule": "broken-image",
+        "value": "*",
+        "files": [
+          "src/pages/TrailPage.tsx"
+        ],
+        "createdAt": "2026-12-13T20:57:46.596Z",
+        "reason": "Claude verified in browser: <Img id=...> component resolves the id to a real manifest .webp src (booking summary and trail hero rendered)"
+      }
+    ]
+  }
+}

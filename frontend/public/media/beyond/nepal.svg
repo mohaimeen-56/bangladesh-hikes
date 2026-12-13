@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 1200">
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#06122A"/>
+      <stop offset=".5" stop-color="#1B3A63"/>
+      <stop offset="1" stop-color="#C0627B"/>
+    </linearGradient>
+    <linearGradient id="snow" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#FBF6EC"/>
+      <stop offset="1" stop-color="#8EC9F0"/>
+    </linearGradient>
+    <linearGradient id="alpen" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#F3B6A8"/>
+      <stop offset="1" stop-color="#2A4F80"/>
+    </linearGradient>
+  </defs>
+  <rect width="900" height="1200" fill="url(#sky)"/>
+  <g fill="#F3EAD8">
+    <circle cx="90" cy="120" r="2"/><circle cx="210" cy="80" r="1.6"/><circle cx="330" cy="150" r="2.2"/>
+    <circle cx="470" cy="70" r="1.4"/><circle cx="540" cy="190" r="1.8"/><circle cx="800" cy="110" r="2"/>
+    <circle cx="150" cy="260" r="1.4"/><circle cx="420" cy="260" r="1.6"/><circle cx="860" cy="330" r="1.4"/>
+  </g>
+  <circle cx="690" cy="250" r="64" fill="#F3EAD8" opacity=".92"/>
+  <path d="M0 760 L110 640 L170 680 L330 400 L410 520 L470 470 L570 620 L650 450 L770 640 L840 590 L900 640 V1200 H0Z" fill="url(#alpen)"/>
+  <path d="M330 400 L282 486 L308 476 L330 500 L352 470 L378 482Z M650 450 L612 516 L634 508 L652 526 L672 504 L690 512Z M110 640 L88 668 L112 662 L126 676Z" fill="url(#snow)"/>
+  <path d="M0 880 L140 770 L250 830 L380 700 L520 850 L640 760 L780 870 L900 810 V1200 H0Z" fill="#11284A"/>
+  <path d="M0 1010 C200 940 320 990 450 950 S760 900 900 970 V1200 H0Z" fill="#06122A"/>
+  <path d="M-10 160 Q450 380 910 250" fill="none" stroke="#F3EAD8" stroke-width="2" opacity=".7"/>
+  <g>
+    <path d="M60 192 l26 6 -18 28Z" fill="#7A1E3A"/><path d="M140 222 l26 4 -16 30Z" fill="#39FF14"/>
+    <path d="M220 246 l26 3 -14 30Z" fill="#8EC9F0"/><path d="M300 264 l26 2 -13 30Z" fill="#F3EAD8"/>
+    <path d="M380 276 l26 0 -12 30Z" fill="#F4B740"/><path d="M460 282 l26 -1 -12 30Z" fill="#7A1E3A"/>
+    <path d="M540 280 l26 -3 -10 30Z" fill="#39FF14"/><path d="M620 272 l26 -4 -10 30Z" fill="#8EC9F0"/>
+    <path d="M700 260 l26 -5 -8 30Z" fill="#F3EAD8"/><path d="M780 244 l26 -6 -7 30Z" fill="#F4B740"/>
+  </g>
+  <path d="M420 1200 L470 1130 L415 1090 L485 1040 L455 990" fill="none" stroke="#39FF14" stroke-width="5" stroke-dasharray="12 10" stroke-linecap="round"/>
+</svg>

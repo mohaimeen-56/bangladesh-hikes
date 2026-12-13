@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 1200">
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#2F7DB5"/>
+      <stop offset=".6" stop-color="#8EC9F0"/>
+      <stop offset="1" stop-color="#F3EAD8"/>
+    </linearGradient>
+    <linearGradient id="lake" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#3FC1C9"/>
+      <stop offset="1" stop-color="#1B6A8F"/>
+    </linearGradient>
+  </defs>
+  <rect width="900" height="1200" fill="url(#sky)"/>
+  <circle cx="230" cy="260" r="80" fill="#7A1E3A" opacity=".85"/>
+  <g fill="#FBF6EC" opacity=".85">
+    <ellipse cx="620" cy="170" rx="150" ry="26"/><ellipse cx="700" cy="150" rx="80" ry="22"/>
+    <ellipse cx="160" cy="420" rx="120" ry="18"/>
+  </g>
+  <path d="M0 640 L90 590 L160 610 L250 520 L320 580 L410 480 L480 560 L560 500 L650 590 L740 530 L820 590 L900 560 V700 H0Z" fill="#D9C7A5"/>
+  <path d="M410 480 L380 520 L402 514 L418 530 L436 508Z M250 520 L228 552 L248 548 L262 560Z M560 500 L536 534 L556 530 L572 544Z M740 530 L718 560 L738 556 L752 566Z" fill="#FBF6EC"/>
+  <path d="M0 690 H900 V820 C700 800 500 840 300 815 S80 800 0 820Z" fill="url(#lake)"/>
+  <path d="M60 740 h160 M300 760 h220 M600 735 h180" stroke="#FBF6EC" stroke-width="3" stroke-linecap="round" opacity=".55"/>
+  <path d="M0 820 C180 790 300 850 450 820 S750 790 900 830 V1200 H0Z" fill="#C9A05A"/>
+  <path d="M0 930 C220 880 360 960 520 920 S800 890 900 930 V1200 H0Z" fill="#9C7436"/>
+  <path d="M0 1050 C200 1010 380 1070 560 1030 S820 1010 900 1040 V1200 H0Z" fill="#5A1229"/>
+  <g fill="#0A1B33">
+    <path d="M370 812 v-26 a6 6 0 1 1 12 0 v26Z"/><circle cx="376" cy="778" r="6"/>
+    <path d="M400 814 v-24 a6 6 0 1 1 12 0 v24Z"/><circle cx="406" cy="782" r="6"/>
+    <path d="M428 816 v-22 a6 6 0 1 1 12 0 v22Z"/><circle cx="434" cy="786" r="5.5"/>
+  </g>
+  <path d="M300 1200 C380 1120 440 1060 410 980 S470 880 434 826" fill="none" stroke="#39FF14" stroke-width="5" stroke-dasharray="12 10" stroke-linecap="round"/>
+</svg>

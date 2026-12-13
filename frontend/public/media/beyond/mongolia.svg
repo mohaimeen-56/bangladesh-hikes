@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 1200">
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#06122A"/>
+      <stop offset=".45" stop-color="#5A1229"/>
+      <stop offset=".75" stop-color="#C0627B"/>
+      <stop offset="1" stop-color="#F4B740"/>
+    </linearGradient>
+    <radialGradient id="door" cx=".5" cy=".5" r=".6">
+      <stop offset="0" stop-color="#FFE7A3"/>
+      <stop offset="1" stop-color="#F4B740"/>
+    </radialGradient>
+  </defs>
+  <rect width="900" height="1200" fill="url(#sky)"/>
+  <g fill="#F3EAD8">
+    <circle cx="120" cy="110" r="2"/><circle cx="260" cy="190" r="1.5"/><circle cx="380" cy="90" r="2"/>
+    <circle cx="520" cy="150" r="1.6"/><circle cx="640" cy="70" r="2.2"/><circle cx="780" cy="170" r="1.6"/>
+    <circle cx="840" cy="60" r="1.4"/><circle cx="60" cy="260" r="1.4"/>
+  </g>
+  <path d="M0 720 C150 660 260 700 380 670 S640 620 900 690 V1200 H0Z" fill="#1B3A63"/>
+  <path d="M0 800 C180 760 300 800 470 770 S740 740 900 790 V1200 H0Z" fill="#11284A"/>
+  <path d="M0 900 C200 860 380 910 560 880 S800 860 900 890 V1200 H0Z" fill="#0A1B33"/>
+  <g>
+    <path d="M250 900 v-60 h180 v60Z" fill="#F3EAD8"/>
+    <path d="M236 842 Q340 760 444 842Z" fill="#FBF6EC"/>
+    <path d="M330 772 l10 -14 10 14Z" fill="#7A1E3A"/>
+    <path d="M250 862 h180" stroke="#7A1E3A" stroke-width="6"/>
+    <path d="M322 900 v-38 h36 v38Z" fill="url(#door)"/>
+    <path d="M520 905 v-40 h120 v40Z" fill="#EADCC2"/>
+    <path d="M510 867 Q580 812 650 867Z" fill="#F3EAD8"/>
+    <path d="M520 880 h120" stroke="#7A1E3A" stroke-width="5"/>
+    <path d="M568 905 v-26 h24 v26Z" fill="url(#door)"/>
+  </g>
+  <ellipse cx="340" cy="930" rx="160" ry="20" fill="#F4B740" opacity=".18"/>
+  <g fill="#06122A">
+    <path d="M700 960 c10 -18 40 -20 60 -14 l14 -16 6 6 -8 14 c6 10 2 26 -8 30 l2 30 h-8 l-4 -26 h-36 l-4 26 h-8 l2 -32 c-10 -4 -12 -10 -8 -18Z"/>
+    <path d="M110 990 c8 -14 32 -16 48 -11 l11 -13 5 5 -6 11 c5 8 2 21 -6 24 l1 24 h-6 l-3 -21 h-29 l-3 21 h-6 l1 -26 c-8 -3 -10 -8 -7 -14Z"/>
+  </g>
+  <path d="M340 1200 C360 1120 420 1080 380 1020 S350 950 340 912" fill="none" stroke="#39FF14" stroke-width="5" stroke-dasharray="12 10" stroke-linecap="round"/>
+</svg>

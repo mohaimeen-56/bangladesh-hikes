@@ -1,0 +1,56 @@
+# Render Blueprint for the Bangladesh Hikes API (free plan).
+# Render dashboard > New > Blueprint > pick this repository.
+# Values marked `sync: false` are asked for once when the Blueprint is created
+# and are never stored in this file. Leave the optional ones blank until you need them.
+services:
+  - type: web
+    name: bangladesh-hikes-api
+    runtime: python
+    plan: free
+    rootDir: backend
+    buildCommand: pip install -r requirements.txt
+    startCommand: uvicorn app.main:app --host 0.0.0.0 --port $PORT --proxy-headers --forwarded-allow-ips "*"
+    healthCheckPath: /api/health
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.12.8
+      - key: ENVIRONMENT
+        value: production
+      - key: COOKIE_SECURE
+        value: "true"
+      - key: SECRET_KEY
+        generateValue: true
+      - key: SEED_DEMO_CONTENT
+        value: "true"
+      # Supabase > Project > Connect > "Session pooler" URI (IPv4), with your database password filled in.
+      - key: DATABASE_URL
+        sync: false
+      # Your Vercel address, e.g. https://bangladesh-hikes.vercel.app (no trailing slash).
+      - key: FRONTEND_URL
+        sync: false
+      - key: ADMIN_EMAILS
+        sync: false
+      - key: SMTP_USER
+        sync: false
+      - key: SMTP_PASSWORD
+        sync: false
+      - key: MAIL_FROM
+        sync: false
+      - key: TEAM_INBOX
+        sync: false
+      - key: GOOGLE_CLIENT_ID
+        sync: false
+      - key: GOOGLE_CLIENT_SECRET
+        sync: false
+      - key: FACEBOOK_CLIENT_ID
+        sync: false
+      - key: FACEBOOK_CLIENT_SECRET
+        sync: false
+      - key: INSTAGRAM_CLIENT_ID
+        sync: false
+      - key: INSTAGRAM_CLIENT_SECRET
+        sync: false
+      - key: TIKTOK_CLIENT_KEY
+        sync: false
+      - key: TIKTOK_CLIENT_SECRET
+        sync: false

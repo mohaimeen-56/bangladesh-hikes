@@ -1,0 +1,80 @@
+{
+  "detector": {
+    "ignoreRules": [],
+    "ignoreFiles": [],
+    "ignoreValues": [
+      {
+        "rule": "broken-image",
+        "value": "*",
+        "files": [
+          "frontend/src/components/TrailCard.tsx"
+        ],
+        "createdAt": "2026-12-13T08:46:14.129Z",
+        "reason": "Claude verified in browser: <Img id=...> component resolves the id to a real manifest .webp src; not a placeholder"
+      },
+      {
+        "rule": "broken-image",
+        "value": "*",
+        "files": [
+          "frontend/src/components/PageHero.tsx"
+        ],
+        "createdAt": "2026-12-13T08:46:22.336Z",
+        "reason": "Claude verified in browser: <Img id=...> component resolves the id to a real manifest .webp src; not a placeholder"
+      },
+      {
+        "rule": "broken-image",
+        "value": "*",
+        "files": [
+          "frontend/src/pages/home/Descent.tsx"
+        ],
+        "createdAt": "2026-12-13T08:46:28.122Z",
+        "reason": "Claude verified in browser: <Img id=...> component resolves the id to a real manifest .webp src; not a placeholder"
+      },
+      {
+        "rule": "broken-image",
+        "value": "*",
+        "files": [
+          "frontend/src/pages/Stories.tsx"
+        ],
+        "createdAt": "2026-12-13T08:46:38.065Z",
+        "reason": "Claude verified in browser: <Img id=...> component resolves the id to a real manifest .webp src; not a placeholder"
+      },
+      {
+        "rule": "broken-image",
+        "value": "*",
+        "files": [
+          "frontend/src/pages/auth/AuthLayout.tsx"
+        ],
+        "createdAt": "2026-12-13T08:46:42.513Z",
+        "reason": "Claude verified in browser: <Img id=...> component resolves the id to a real manifest .webp src; not a placeholder"
+      },
+      {
+        "rule": "broken-image",
+        "value": "*",
+        "files": [
+          "frontend/src/pages/Account.tsx"
+        ],
+        "createdAt": "2026-12-13T08:46:45.881Z",
+        "reason": "Claude verified in browser: <Img id=...> component resolves the id to a real manifest .webp src; not a placeholder"
+      },
+      {
+        "rule": "broken-image",
+        "value": "*",
+        "files": [
+          "frontend/src/pages/Book.tsx"
+        ],
+        "createdAt": "2026-12-13T12:09:35.315Z",
+        "reason": "Claude verified in browser: <Img id=...> component resolves the id to a real manifest .webp src (booking summary and trail hero rendered)"
+      },
+      {
+        "rule": "broken-image",
+        "value": "*",
+        "files": [
+          "frontend/src/pages/TrailPage.tsx"
+        ],
+        "createdAt": "2026-12-13T12:09:35.764Z",
+        "reason": "Claude verified in browser: <Img id=...> component resolves the id to a real manifest .webp src (booking summary and trail hero rendered)"
+      }
+    ]
+  }
+}

@@ -1,0 +1,284 @@
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+  scroll-padding-top: calc(var(--nav-h) + 12px);
+}
+
+body {
+  margin: 0;
+  background: var(--navy-900);
+  color: var(--on-navy);
+  font-family: var(--font-sans);
+  font-size: var(--step-0);
+  line-height: 1.55;
+  font-variation-settings: "wdth" 100;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+img,
+video,
+svg {
+  display: block;
+  max-width: 100%;
+}
+
+img,
+video {
+  height: auto;
+}
+
+h1,
+h2,
+h3,
+h4 {
+  margin: 0;
+  line-height: 1.08;
+  font-weight: 760;
+  letter-spacing: -0.01em;
+  text-wrap: balance;
+}
+
+p {
+  margin: 0;
+  text-wrap: pretty;
+}
+
+a {
+  color: inherit;
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+  color: inherit;
+}
+
+:focus-visible {
+  outline: 3px solid var(--neon);
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+
+.paper :focus-visible {
+  outline-color: var(--sky-600);
+}
+
+::selection {
+  background: var(--neon);
+  color: var(--navy-900);
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.skip-link {
+  position: fixed;
+  left: 12px;
+  top: -60px;
+  z-index: 100;
+  background: var(--neon);
+  color: var(--navy-900);
+  padding: 10px 16px;
+  border-radius: 999px;
+  font-weight: 700;
+  text-decoration: none;
+}
+.skip-link:focus {
+  top: 12px;
+}
+
+/* Layout primitives */
+.wrap {
+  width: min(100% - 2 * var(--gutter), var(--page));
+  margin-inline: auto;
+}
+
+.section {
+  padding-block: var(--space-9);
+}
+
+.paper {
+  background-color: var(--cream-100);
+  color: var(--ink);
+}
+
+.navy {
+  background: var(--navy-900);
+  color: var(--on-navy);
+}
+
+.brush {
+  font-family: var(--font-brush);
+  font-weight: 400;
+  letter-spacing: 0.01em;
+  line-height: 0.92;
+}
+
+.wide {
+  font-variation-settings: "wdth" 125;
+}
+
+.condensed {
+  font-variation-settings: "wdth" 75;
+}
+
+.lede {
+  font-size: var(--step-1);
+  line-height: 1.45;
+  max-width: 46ch;
+}
+
+.muted {
+  color: var(--on-navy-muted);
+}
+
+.paper .muted {
+  color: var(--ink-muted);
+}
+
+.prose {
+  max-width: var(--measure);
+}
+
+.prose p + p {
+  margin-top: 1em;
+}
+
+.stack > * + * {
+  margin-top: var(--space-4);
+}
+
+/* Buttons */
+.btn {
+  --btn-bg: transparent;
+  --btn-fg: currentColor;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.55em;
+  min-height: 48px;
+  padding: 0.7em 1.4em;
+  border-radius: 999px;
+  border: 1.5px solid currentColor;
+  background: var(--btn-bg);
+  color: var(--btn-fg);
+  font-weight: 700;
+  font-variation-settings: "wdth" 110;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background-color 0.2s, color 0.2s, transform 0.2s var(--ease-out);
+}
+
+.btn:active {
+  transform: translateY(1px);
+}
+
+.btn[disabled],
+.btn[aria-disabled="true"] {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.btn-go {
+  --btn-bg: var(--neon);
+  --btn-fg: var(--navy-900);
+  border-color: var(--neon);
+}
+
+.btn-go:hover {
+  --btn-bg: #6bff4d;
+}
+
+.btn-ghost:hover {
+  --btn-bg: rgba(243, 234, 216, 0.1);
+}
+
+.paper .btn-ghost:hover {
+  --btn-bg: rgba(10, 27, 51, 0.06);
+}
+
+.btn-wine {
+  --btn-bg: var(--wine);
+  --btn-fg: var(--cream-50);
+  border-color: var(--wine);
+}
+
+.btn-wine:hover {
+  --btn-bg: var(--wine-800);
+}
+
+.btn-sm {
+  min-height: 38px;
+  padding: 0.4em 1em;
+  font-size: var(--step--1);
+}
+
+.link {
+  color: var(--sky);
+  text-decoration: underline;
+  text-decoration-thickness: 1.5px;
+  text-underline-offset: 3px;
+}
+
+.paper .link {
+  color: var(--sky-600);
+}
+
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4em;
+  padding: 0.25em 0.7em;
+  border-radius: 999px;
+  font-size: var(--step--1);
+  font-weight: 650;
+  background: rgba(243, 234, 216, 0.12);
+}
+
+.paper .chip {
+  background: rgba(10, 27, 51, 0.07);
+}
+
+.chip-wine {
+  background: var(--wine);
+  color: var(--cream-50);
+}
+
+.chip-neon {
+  background: var(--neon);
+  color: var(--navy-900);
+}
+
+.chip-sample {
+  background: transparent;
+  border: 1px dashed currentColor;
+  opacity: 0.75;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
