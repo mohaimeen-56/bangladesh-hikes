@@ -1,0 +1,258 @@
+/*
+ * Small-screen refinements. Loaded last so these rules win over the
+ * component styles they adjust. Breakpoints: 900px (tablet portrait and
+ * below), 640px (large phones), 420px (small phones).
+ */
+
+/* ---------- Filters (trails, gallery) ---------- */
+.filter-control {
+  min-width: 0;
+}
+
+.filter-control select,
+.filter-control input {
+  width: 100%;
+}
+
+@media (max-width: 640px) {
+  .filters {
+    padding: var(--space-4);
+  }
+  .filter-row {
+    grid-template-columns: 1fr 1fr;
+  }
+  .filter-search {
+    grid-column: 1 / -1;
+  }
+  .gallery-filters {
+    flex-direction: column;
+    align-items: stretch;
+  }
+}
+
+/* ---------- Trail page header ---------- */
+@media (max-width: 700px) {
+  .trail-hero {
+    min-height: auto;
+    padding-top: calc(var(--nav-h) + clamp(4.5rem, 20vw, 6.5rem));
+  }
+  .trail-hero-brush {
+    top: calc(var(--nav-h) + 0.5rem);
+    right: auto;
+    left: var(--gutter);
+    font-size: clamp(3.2rem, 18vw, 5.5rem);
+    opacity: 0.55;
+  }
+  .trail-hero-stats {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: var(--space-4);
+  }
+  .trail-hero-actions .btn {
+    flex: 1 1 auto;
+  }
+  .page-hero-brush {
+    font-size: clamp(3.2rem, 18vw, 5.5rem);
+  }
+}
+
+/* Chart labels are SVG text, so they shrink with the chart: enlarge them on narrow screens. */
+@media (max-width: 640px) {
+  .profile-day {
+    font-size: 24px;
+  }
+  .profile-peak-label {
+    font-size: 30px;
+  }
+  .profile-line {
+    stroke-width: 5;
+  }
+  .trail-profile-panel {
+    padding: var(--space-5) var(--space-4) var(--space-3);
+  }
+}
+
+/* ---------- Tickets ---------- */
+@media (max-width: 520px) {
+  .ticket {
+    grid-template-columns: 1fr 104px;
+    --notch: 10px;
+  }
+  .ticket-main {
+    padding: var(--space-4);
+  }
+  .ticket-title {
+    font-size: 1.2rem;
+  }
+  .ticket-dates {
+    font-size: var(--step--1);
+  }
+  .ticket-price strong {
+    font-size: 1.3rem;
+  }
+  .ticket-price .muted {
+    font-size: var(--step--1);
+  }
+  .ticket-early {
+    font-size: var(--step--2);
+  }
+  .ticket-stub {
+    padding: var(--space-4) var(--space-2);
+  }
+  .ticket-day {
+    font-size: 2.4rem;
+  }
+  .ticket-month,
+  .ticket-leaves {
+    font-size: var(--step--2);
+  }
+  .ticket-cta {
+    white-space: nowrap;
+    padding-inline: 0.8em;
+    min-height: 36px;
+    font-size: var(--step--2);
+  }
+  .seats-track {
+    width: 44px;
+  }
+}
+
+/* ---------- Booking form ---------- */
+@media (max-width: 960px) {
+  .book-summary-img {
+    aspect-ratio: 3 / 1;
+  }
+  .book-summary-body {
+    padding: var(--space-4);
+  }
+  .book-facts div {
+    display: grid;
+    grid-template-columns: 5.5rem 1fr;
+  }
+  .book-facts dd {
+    text-align: left;
+  }
+  .book-price dt,
+  .book-price dd {
+    font-size: var(--step--1);
+  }
+  .book-total dd {
+    font-size: var(--step-2);
+  }
+}
+
+/* ---------- Ticket page ---------- */
+@media (max-width: 640px) {
+  .pass-actions {
+    flex-direction: column;
+  }
+  .pass-actions .btn {
+    width: 100%;
+  }
+  .pass-main {
+    padding: var(--space-5);
+  }
+  .pass-trail {
+    font-size: var(--step-3);
+  }
+  .booking-details {
+    padding: var(--space-5);
+  }
+}
+
+/* ---------- Home ---------- */
+@media (max-width: 900px) {
+  .poster-name {
+    /* Sized so the longest name ("Mongolia") fits a half-width poster. */
+    font-size: clamp(1.4rem, 6.2vw, 2.6rem);
+  }
+  .poster-text {
+    padding: var(--space-4) var(--space-3) var(--space-3);
+  }
+  .poster-tagline {
+    font-size: var(--step--1);
+  }
+  .leaving-head {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+  .chapter {
+    min-height: 100svh;
+  }
+  .chapter-card {
+    padding: var(--space-5);
+  }
+}
+
+@media (min-width: 761px) and (max-width: 1023px) {
+  .mosaic {
+    grid-template-columns: repeat(4, 1fr);
+  }
+  .mosaic-0 { grid-column: span 2; grid-row: span 2; }
+  .mosaic-1 { grid-column: span 2; grid-row: span 1; }
+  .mosaic-2 { grid-column: span 1; grid-row: span 1; }
+  .mosaic-3 { grid-column: span 1; }
+  .mosaic-4,
+  .mosaic-5,
+  .mosaic-6,
+  .mosaic-7 { grid-column: span 2; grid-row: span 1; }
+}
+
+@media (max-width: 640px) {
+  .hero-actions .btn {
+    flex: 1 1 100%;
+  }
+  .hero-next {
+    border-radius: 16px;
+  }
+  .night {
+    min-height: auto;
+  }
+  .promo-item {
+    font-size: var(--step-0);
+    gap: var(--space-3);
+    padding-right: var(--space-6);
+  }
+  .promo-item img {
+    height: 20px;
+  }
+}
+
+/* ---------- Account, auth, admin ---------- */
+@media (max-width: 640px) {
+  .account-id h1 {
+    font-size: var(--step-3);
+  }
+  .account-avatar {
+    width: 56px;
+    height: 56px;
+  }
+  .settings-block {
+    padding: var(--space-5);
+  }
+  .auth-title {
+    font-size: var(--step-4);
+  }
+  .admin-tiles {
+    grid-template-columns: 1fr 1fr;
+  }
+  .admin-card {
+    padding: var(--space-4);
+  }
+}
+
+/* ---------- Small phones ---------- */
+@media (max-width: 420px) {
+  :root {
+    --gutter: 1rem;
+  }
+  .btn {
+    padding-inline: 1.1em;
+  }
+  .section-title {
+    font-size: 2.1rem;
+  }
+  .footer-brand img {
+    width: 200px;
+  }
+}

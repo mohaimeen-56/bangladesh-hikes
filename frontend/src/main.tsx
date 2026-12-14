@@ -5,6 +5,7 @@ import "./styles/chrome.css";
 import "./styles/components.css";
 import "./styles/home.css";
 import "./styles/pages.css";
+import "./styles/responsive.css";
 
 import { StrictMode } from "react";
 import { createRoot } from "react-dom/client";

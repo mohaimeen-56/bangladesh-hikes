@@ -20,6 +20,17 @@ export function Lightbox({ items, index, onChange }: Props) {
     if (!item && dialog.open) dialog.close();
   }, [item]);
 
+  // Keep the page behind the viewer from scrolling while it's open.
+  const isOpen = item !== null;
+  useEffect(() => {
+    if (!isOpen) return;
+    const previous = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    return () => {
+      document.body.style.overflow = previous;
+    };
+  }, [isOpen]);
+
   const move = useCallback(
     (step: number) => {
       if (index === null) return;

@@ -63,6 +63,18 @@ export default function Book() {
       </div>
     );
   }
+  if (dep.seats_left === 0) {
+    return (
+      <div className="page-pad wrap">
+        <Empty title={`${dep.trail_name} on these dates is full`}>
+          <p className="muted">Other dates for this trail may still have seats.</p>
+          <Link to={`/trails/${dep.trail_slug}#dates`} className="btn btn-ghost">
+            See other dates
+          </Link>
+        </Empty>
+      </div>
+    );
+  }
 
   const maxSeats = Math.min(MAX_SEATS, dep.seats_left);
   const saving = (dep.price_bdt - dep.current_price_bdt) * seats;

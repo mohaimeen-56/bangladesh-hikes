@@ -424,16 +424,19 @@
   background: var(--cream-50);
   color: var(--navy-900);
   box-shadow: 0 20px 40px -18px rgba(0, 0, 0, 0.6);
-  border-left: 6px solid var(--neon);
+  border: 1px solid rgba(43, 209, 12, 0.55);
+  background: #f1fde9;
   animation: toast-in 0.35s var(--ease-out);
 }
 
 .toast-error {
-  border-left-color: var(--wine);
+  border-color: rgba(122, 30, 58, 0.5);
+  background: #fbecf0;
 }
 
 .toast-info {
-  border-left-color: var(--sky-600);
+  border-color: rgba(47, 125, 181, 0.5);
+  background: #eaf3fb;
 }
 
 .toast span {

@@ -13,7 +13,7 @@ import { useToast } from "../components/Toast";
 import { Empty, ErrorState, Loading } from "../components/ui";
 import { api, ApiError } from "../lib/api";
 import { DIFFICULTY, km, metres, plural } from "../lib/format";
-import { useMe, useMedia, useToggleSave, useTrail, useTrailReviews } from "../lib/queries";
+import { useMe, useMedia, useMyReviews, useToggleSave, useTrail, useTrailReviews } from "../lib/queries";
 import type { Review, TrailDetail } from "../lib/types";
 
 function PackingList({ slug, items }: { slug: string; items: string[] }) {
@@ -74,6 +74,7 @@ function ReviewForm({ trail, existing }: { trail: TrailDetail; existing?: Review
       await api(`/trails/${trail.slug}/reviews`, { method: "POST", body: { rating, title, body } });
       await Promise.all([
         qc.invalidateQueries({ queryKey: ["reviews"] }),
+        qc.invalidateQueries({ queryKey: ["my-reviews"] }),
         qc.invalidateQueries({ queryKey: ["trail", trail.slug] }),
       ]);
       toast(existing ? "Review updated" : "Review posted");
@@ -124,6 +125,7 @@ export default function TrailPage() {
   const { data: trail, isLoading, error, refetch } = useTrail(slug);
   const { data: reviews = [] } = useTrailReviews(slug);
   const { data: me } = useMe();
+  const { data: myReviews = [] } = useMyReviews(Boolean(me));
   const { data: allMedia = [] } = useMedia();
   const save = useToggleSave(slug);
   const [lightbox, setLightbox] = useState<number | null>(null);
@@ -154,7 +156,7 @@ export default function TrailPage() {
     );
   }
 
-  const mine = me ? reviews.find((r) => r.author === me.name && !r.is_sample) : undefined;
+  const mine = me ? myReviews.find((r) => r.trail_slug === trail.slug) : undefined;
   const breakdownTotal = Object.values(trail.rating_breakdown).reduce((a, b) => a + b, 0);
 
   function toggleSave() {
